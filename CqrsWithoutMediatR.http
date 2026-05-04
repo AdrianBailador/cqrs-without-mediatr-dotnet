@@ -1,0 +1,25 @@
+@CqrsWithoutMediatR_HostAddress = http://localhost:5080
+
+### Create order
+POST {{CqrsWithoutMediatR_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "alice@example.com",
+  "lines": [
+    { "sku": "SKU-1", "quantity": 2, "unitPrice": 9.99 },
+    { "sku": "SKU-2", "quantity": 1, "unitPrice": 25.00 }
+  ]
+}
+
+### Create order — validation failure
+POST {{CqrsWithoutMediatR_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "not-an-email",
+  "lines": []
+}
+
+### Get order by id (replace with real id)
+GET {{CqrsWithoutMediatR_HostAddress}}/orders/00000000-0000-0000-0000-000000000000
